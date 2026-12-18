@@ -1,0 +1,26 @@
+name: shopease CI
+
+on:
+  push:
+    branches: [ "main"]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: list project files
+        run: ls -la|
+      
+        -name: List project files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f plan.html || { echo "stock.csv is missing"; exit 1; }
+
+      - name: Build message
+        run: echo "shopease build passed"
